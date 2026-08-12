@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Center Element</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            margin: auto;
+            padding: 5px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 25vh;
+            width: 50%;
+        }
+
+        .box {
+            margin: 20px;
+            padding: 0%;
+            height: 40vh;
+            width: 20%;
+            display: flex;
+            flex-direction: column;
+            justify-content: right;
+            align-items: right;
+            background-color: rgba(60, 59, 59, 0);
+            border-radius: 20px;
+        }
+
+        .btn {
+            background: rgba(84, 84, 84, 0);
+            font-weight: bold;
+            color: rgb(0, 0, 0);
+            padding: 12px 25px;
+            border: none;
+            width: 75%;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background:linear-gradient(to right, #fff9f9, #28272726);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Start overlay */
+        #startOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url(Jarvis.webp) ;
+            background-size: cover;
+            background-repeat: no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            transition: opacity 0.5s ease;
+        }
+
+        #startOverlay h2 {
+            color: #fff;
+            font-size: 40px;
+            margin-bottom: 20px;
+            text-align: center;
+            animation: pulse 1.5s infinite;
+        }
+
+        #startOverlay p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 16px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        #startOverlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        #mainContent {
+            visibility: hidden;
+        }
+
+        #mainContent.visible {
+            visibility: visible;
+        }
+    </style>
+</head>
+
+<body style="background-image: url('Disabilityhomepic.png'); background-size: cover; background-repeat: no-repeat; background-position-y: 50px; background-position-x: 150px;">
+
+    <!-- Click-to-start overlay -->
+    <div id="startOverlay">
+        <h2>CLICK TO ENTER</h2>
+        <p>Click anywhere to activate CEREBROS</p>
+    </div>
+
+    <div id="mainContent">
+        <div class="container">
+            <h1 style="font-size: 100px; color: rgba(4, 49, 249, 0.992);"><b>JARVIS</b></h1>
+        </div>
+
+        <div class="box">
+            <h1 style="font-size: 30px; color: rgba(249, 249, 249, 0.992); background-color: orange; width: 75%; text-align: center; border-radius: 10px;margin: 20px 0;"><b>DISABILITY</b></h1>
+            <button class="btn" style="margin: 3px 0;" data-href="login.html">DEAF</button>
+            <button class="btn" style="margin: 3px 0;">BLIND</button>
+            <button class="btn" style="margin: 3px 0;">NEUROLOGICAL</button>
+            <button class="btn" style="margin: 3px 0;">PHYSICAL DISABILTY</button>
+            
+
+            <audio id="hoverSound" src="Clack.mp3" preload="auto"></audio>
+            <audio id="clickSound" src="tick.mp3" preload="auto"></audio>
+        </div>
+        <A href="Document 2 (1).pdf" style="color: rgb(17, 23, 179); text-decoration: underline;margin-left: 30px;;">ABOUT US</A>
+    </div>
+    
+
+    <script>
+        const startOverlay = document.getElementById("startOverlay");
+        const mainContent = document.getElementById("mainContent");
+        const hoverSound = document.getElementById("hoverSound");
+        const clickSound = document.getElementById("clickSound");
+
+        // Buttons are NOT wired up until user clicks the start overlay
+        startOverlay.addEventListener("click", () => {
+            // Unlock audio playback
+            hoverSound.play().then(() => hoverSound.pause()).catch(() => {});
+            clickSound.play().then(() => clickSound.pause()).catch(() => {});
+            hoverSound.currentTime = 0;
+            clickSound.currentTime = 0;
+
+            // Hide overlay, reveal content
+            startOverlay.classList.add("hidden");
+            mainContent.classList.add("visible");
+
+            setTimeout(() => startOverlay.remove(), 500);
+
+            // Now wire up button sounds
+            initButtons();
+        }, { once: true });
+
+       
+            function initButtons() {
+    const buttons = document.getElementsByClassName("btn");
+    for (let i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("mouseenter", () => {
+            hoverSound.pause();
+            hoverSound.currentTime = 0;
+            hoverSound.play().catch(err => console.error("Hover audio failed:", err));
+        });
+
+       buttons[i].addEventListener("click", () => {
+    clickSound.pause();
+    clickSound.currentTime = 0;
+    clickSound.play().catch(err => console.error("Click audio failed:", err));
+
+    const href = buttons[i].getAttribute("data-href");
+    if (href) {
+        clickSound.addEventListener("ended", () => {
+            window.location.href = href;
+        }, { once: true });
+    }
+});
+    }
+}
+    </script>
+
+</body>
+</html>
